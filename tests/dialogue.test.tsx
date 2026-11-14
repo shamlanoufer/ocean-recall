@@ -10,12 +10,12 @@ import path from 'node:path';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DialogueBox, type DialogueLine } from '../src/components/DialogueBox';
-import dialogueData from '../src/data/dialogue.json';
-import { FinalePage } from '../src/pages/FinalePage';
-import { LevelIntroPage } from '../src/pages/LevelIntroPage';
-import { TitlePage } from '../src/pages/TitlePage';
-import type { LevelConfig, ProgressSnapshot } from '../src/types/game';
+import { DialogueBox, type DialogueLine } from '../frontend/src/components/DialogueBox';
+import dialogueData from '../frontend/src/data/dialogue.json';
+import { FinalePage } from '../frontend/src/pages/FinalePage';
+import { LevelIntroPage } from '../frontend/src/pages/LevelIntroPage';
+import { TitlePage } from '../frontend/src/pages/TitlePage';
+import type { LevelConfig, ProgressSnapshot } from '../frontend/src/types/game';
 
 const SAMPLE_LEVELS: LevelConfig[] = [
   {
@@ -112,7 +112,7 @@ describe('Narrative Data & Asset Integrity', () => {
     for (const line of allLines) {
       expect(line.text.trim().length).toBeGreaterThan(0);
       expect(line.avatar.startsWith('/assets/')).toBe(true);
-      const diskPath = path.resolve(process.cwd(), 'public', line.avatar.replace(/^\//, ''));
+      const diskPath = path.resolve(process.cwd(), 'frontend/public', line.avatar.replace(/^\//, ''));
       expect(fs.existsSync(diskPath)).toBe(true);
 
       if (line.speaker === 'NARRATOR') {

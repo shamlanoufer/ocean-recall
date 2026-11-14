@@ -1,7 +1,9 @@
 node_modules/
-build/
+frontend/dist/
 dist/
+build/
 coverage/
+product/
 .DS_Store
 *.log
 .env*

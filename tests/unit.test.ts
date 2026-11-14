@@ -4,13 +4,13 @@
  * Fish Game API Base64 normalization & URL leak rejection, and `challengeReducer` guards.
  */
 import { describe, expect, it } from 'vitest';
-import { getLevelConfig, LEVELS, SCORING_CONFIG } from '../server/config.js';
+import { getLevelConfig, LEVELS, SCORING_CONFIG } from '../backend/config.js';
 import {
   normalizePuzzleImageBase64,
   validateFishApiPayload,
-} from '../server/FishPuzzleProvider.js';
-import { calculateRoundScore } from '../server/GameService.js';
-import { challengeReducer, createInitialChallengeState } from '../src/state/gameReducer.js';
+} from '../backend/FishPuzzleProvider.js';
+import { calculateRoundScore } from '../backend/GameService.js';
+import { challengeReducer, createInitialChallengeState } from '../frontend/src/state/gameReducer.js';
 
 describe('Level Configuration & Scoring Maximums (FR-SCORE-05)', () => {
   it('defines five levels matching SRS rules', () => {

@@ -177,7 +177,7 @@ export function loadConfig(): AppConfig {
   const bcryptCost = Number.isFinite(bcryptParsed) && bcryptParsed >= 10 ? bcryptParsed : 10;
 
   return {
-    port: Number(process.env.PORT ?? 3000),
+    port: Number(process.env.PORT ?? 3001),
     databasePath: process.env.DATABASE_PATH ?? './data/ocean_recall.db',
     jwtSecret: process.env.JWT_SECRET ?? 'ocean-recall-dev-jwt-secret-change-in-prod',
     csrfSecret: process.env.CSRF_SECRET ?? 'ocean-recall-dev-csrf-secret-change-in-prod',

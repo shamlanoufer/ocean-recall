@@ -5,12 +5,12 @@
  */
 import request from 'supertest';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createApp } from '../server/app.js';
-import { loadConfig } from '../server/config.js';
-import { EventBus } from '../server/events.js';
-import { StubFishPuzzleProvider } from '../server/FishPuzzleProvider.js';
-import { hashPassword } from '../server/security.js';
-import { SqliteStore } from '../server/store.js';
+import { createApp } from '../backend/app.js';
+import { loadConfig } from '../backend/config.js';
+import { EventBus } from '../backend/events.js';
+import { StubFishPuzzleProvider } from '../backend/FishPuzzleProvider.js';
+import { hashPassword } from '../backend/security.js';
+import { SqliteStore } from '../backend/store.js';
 
 /** Spins up a clean, dependency-injected Express app instance for each test case. */
 function setupTestServer(
