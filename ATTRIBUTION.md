@@ -16,7 +16,7 @@ The assignment brief permits generative AI for code but not for video. Generativ
 - producing preparation notes such as `MAIN_POINTS.md` and `VIDEO_PLAN.md`,
 - rehearsing how to explain the four themes.
 
-I reviewed and accepted the final code. This file is the summary reference record for the whole project. If a specific copied or AI-assisted snippet is added later, a source comment must also be placed immediately above that block; source files retain concise `VIDEO T1` to `VIDEO T4` explanation cues, useful technical comments and required tool directives.
+I reviewed and accepted the final code. This file is the summary reference record for the whole project. A general AI-assistance comment is included at the top of `backend/index.ts` and `frontend/src/main.tsx`. If a specific copied or AI-assisted snippet is added later, a source comment must also be placed immediately above that block; source files retain concise `VIDEO T1` to `VIDEO T4` explanation cues, useful technical comments and required tool directives.
 
 ## Third-party software
 
