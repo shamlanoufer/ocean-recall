@@ -1,9 +1,3 @@
-/**
- * @fileoverview Server-authoritative gameplay orchestration and scoring service.
- * Enforces sequential level unlocking, fetches puzzles via `FishPuzzleProvider` without
- * exposing expected answers to clients, scores answers strictly server-side, and emits
- * decoupled domain events onto `EventBus`.
- */
 import {
   getLevelConfig,
   LEVELS,
@@ -15,7 +9,6 @@ import type { EventBus } from './events.js';
 import type { FishPuzzleProvider } from './FishPuzzleProvider.js';
 import type { DataStore, RoundRecord } from './store.js';
 
-/** Domain error raised when gameplay state, permissions, or inputs are invalid. */
 export class GameError extends Error {
   constructor(
     message: string,
@@ -48,11 +41,6 @@ export interface ScoreRoundResult {
   roundPoints: number;
 }
 
-/**
- * Pure server-side scoring formula (SRS §3.3 & FR-SCORE-01..05).
- * Exported directly so automated unit tests can verify exact level maximums:
- * 250, 850, 850, 1350, 1350.
- */
 export function calculateRoundScore(params: ScoreRoundParams): ScoreRoundResult {
   const {
     levelConfig,
@@ -67,7 +55,6 @@ export function calculateRoundScore(params: ScoreRoundParams): ScoreRoundResult 
 
   const elapsedAnswerMs = Math.max(0, answeredAt - observeEndsAt);
 
-  // Enforce answer deadline in Levels 3-5 with configurable network tolerance.
   if (
     levelConfig.answerLimitMs !== null &&
     answeredAt > observeEndsAt + levelConfig.answerLimitMs + deadlineToleranceMs
@@ -112,7 +99,6 @@ export function calculateRoundScore(params: ScoreRoundParams): ScoreRoundResult 
   };
 }
 
-/** Aggregated player progression summary returned to the Expedition Map and Finale views. */
 export interface ProgressSnapshot {
   gems: Array<{
     level: number;
@@ -127,9 +113,6 @@ export interface ProgressSnapshot {
   bestScoresByLevel: Record<number, number | null>;
 }
 
-/**
- * Coordinates level attempts, puzzle rounds, answer evaluation, and gem progression.
- */
 export class GameService {
   constructor(
     private readonly store: DataStore,
@@ -138,7 +121,6 @@ export class GameService {
     private readonly config: AppConfig
   ) {}
 
-  /** Computes which levels are unlocked, held Memory Gems, and best scores per level. */
   getProgress(userId: number): ProgressSnapshot {
     const gemRows = this.store.getGems(userId);
     const heldSet = new Set(gemRows.map((g) => g.level));
@@ -189,10 +171,6 @@ export class GameService {
     };
   }
 
-  /**
-   * Starts a new dive attempt after verifying the explorer has earned the previous level's gem.
-   * Any prior `in_progress` attempt is automatically marked `abandoned` by `store.createAttempt`.
-   */
   startAttempt(userId: number, level: number) {
     const levelCfg = getLevelConfig(level);
     if (!levelCfg) {
@@ -224,10 +202,6 @@ export class GameService {
     };
   }
 
-  /**
-   * Fetches the next Fish Game API puzzle for an active attempt, persists expected counts
-   * server-side, and returns only the Base64 image and timing rules to the client.
-   */
   async startRound(userId: number, attemptId: number) {
     const attempt = this.store.getAttempt(attemptId);
     if (!attempt) {
@@ -257,8 +231,7 @@ export class GameService {
       throw new GameError('All rounds for this attempt have already been started.', 409, 'NO_MORE_ROUNDS');
     }
 
-    // Call Fish Game API strictly from the backend. If this fails, no round is inserted
-    // and the attempt is not penalised (FR-GAME-12).
+    // VIDEO T3.4 | Fetch the validated puzzle, then store expected counts through the Store.
     const puzzle = await this.puzzleProvider.fetchPuzzle();
     const observeStartedAt = Date.now();
     const observeEndsAt = observeStartedAt + levelCfg.observeMs;
@@ -273,7 +246,7 @@ export class GameService {
       observe_ends_at: observeEndsAt,
     });
 
-    // Return image as Base64 only — never include expected counts (FR-GAME-03).
+    // VIDEO T3.5 | Round-start response: image and settings, without expected counts.
     return {
       attemptId: attempt.id,
       roundId: round.id,
@@ -288,11 +261,6 @@ export class GameService {
     };
   }
 
-  /**
-   * Validates ownership, round ordering, and anti-duplicate submission guards, then scores
-   * the player's counts, emits domain events (`round.scored`, `level.failed`/`level.completed`,
-   * `gem.awarded`), and updates the attempt status in SQLite.
-   */
   submitAnswer(
     userId: number,
     attemptId: number,
@@ -304,6 +272,7 @@ export class GameService {
     if (!attempt) {
       throw new GameError('Attempt not found.', 404, 'ATTEMPT_NOT_FOUND');
     }
+    // VIDEO T4.8 | Optional ownership evidence: prevent answering another player's attempt.
     if (attempt.user_id !== userId) {
       throw new GameError('You cannot submit answers for another explorer.', 403, 'FORBIDDEN');
     }
@@ -379,6 +348,7 @@ export class GameService {
     );
     const runningScore = previousPoints + score.roundPoints;
 
+    // VIDEO T2.2 | Scoring publishes an event without calling the audit listener directly.
     this.eventBus.publish('round.scored', {
       attemptId: attempt.id,
       userId,
@@ -392,7 +362,6 @@ export class GameService {
       timestamp: answeredAt,
     });
 
-    // Immediate failure rule: any wrong answer or timeout fails the attempt immediately.
     if (!score.allCorrect) {
       const { attempt: closed } = this.store.finishAttempt(attempt.id, 'failed', runningScore);
 
@@ -427,7 +396,6 @@ export class GameService {
       };
     }
 
-    // Check if this was the final round of the level.
     if (roundNumber === levelCfg.rounds) {
       const completionBonus = SCORING_CONFIG.completionBonus;
       const finalTotal = runningScore + completionBonus;
@@ -503,7 +471,6 @@ export class GameService {
     };
   }
 
-  /** Marks an active attempt as `abandoned` when the player exits a dive early. */
   abandonAttempt(userId: number, attemptId: number) {
     const attempt = this.store.getAttempt(attemptId);
     if (!attempt) {

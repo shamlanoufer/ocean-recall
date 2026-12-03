@@ -6,6 +6,7 @@ import { defineConfig } from 'vite';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const port = Number(process.env.FRONTEND_PORT ?? 3000);
+
 const proxy = {
   '/api': {
     target: process.env.API_PROXY_TARGET ?? `http://127.0.0.1:${process.env.PORT ?? 3001}`,

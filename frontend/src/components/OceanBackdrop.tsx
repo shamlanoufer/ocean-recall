@@ -1,7 +1,4 @@
-/**
- * @fileoverview Full-viewport underwater background wrapper with graceful CSS gradient fallback
- * if a backdrop image fails to load.
- */
+
 import { useState, type ReactNode } from 'react';
 import { MAIN_BACKGROUND_IMAGE } from '../constants/assets';
 
@@ -11,7 +8,6 @@ interface OceanBackdropProps {
   children: ReactNode;
 }
 
-/** Renders a fixed full-bleed ocean illustration behind a contrast overlay and flex-1 content column. */
 export function OceanBackdrop({
   imageUrl = MAIN_BACKGROUND_IMAGE,
   overlayClassName = 'bg-[#041E32]/45',

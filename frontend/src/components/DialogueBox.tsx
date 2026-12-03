@@ -1,14 +1,8 @@
-/**
- * @fileoverview Visual-Novel Narrative Conversation Component.
- * Renders story and result conversations using transparent character cutouts,
- * warm cream speech cards with floating speaker/role badges, Back/Next/Skip controls,
- * and browser-native Web Speech API (`window.speechSynthesis`) voice narration.
- */
+
 import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { oceanAudio } from '../audio/oceanAudio';
 
-/** Single dialogue line entry loaded from `src/data/dialogue.json`. */
 export interface DialogueLine {
   speaker: string;
   avatar: string;
@@ -18,11 +12,11 @@ export interface DialogueLine {
 interface DialogueBoxProps {
   lines: DialogueLine[];
   onComplete: () => void;
-  /** `'story'` renders the full underwater visual-novel stage; `'docked'` docks compactly at bottom. */
+
   variant?: 'story' | 'docked';
-  /** Leading white portion of the chapter banner in `'story'` mode (e.g. `"The Great"`). */
+
   title?: string;
-  /** Highlighted gold portion of the chapter banner in `'story'` mode (e.g. `"Forgetting"`). */
+
   titleHighlight?: string;
 }
 
@@ -40,10 +34,6 @@ const SPEAKER_PROSODY: Record<string, { pitch: number; rate: number }> = {
   NARRATOR: { pitch: 1.0, rate: 0.96 },
 };
 
-/**
- * Renders an Ocean Recall character conversation in either a full visual-novel stage
- * or a bottom-docked conversation card with automatic and toggleable Web Speech API narration.
- */
 export function DialogueBox({
   lines,
   onComplete,
@@ -83,7 +73,7 @@ export function DialogueBox({
       try {
         synth.resume();
       } catch {
-        // Ignore resume errors on browsers without paused state.
+
       }
 
       const utterance = new SpeechSynthesisUtterance(text);
@@ -120,7 +110,6 @@ export function DialogueBox({
         }
       };
 
-      // Hold a strong reference until completion so Chromium GC does not cut speech mid-sentence.
       utteranceRef.current = utterance;
       setIsSpeaking(true);
       synth.speak(utterance);
@@ -128,7 +117,7 @@ export function DialogueBox({
 
     if (synth.speaking || synth.pending) {
       synth.cancel();
-      // Defer speak slightly after cancel() to avoid Chromium dropping the replacement utterance.
+
       speakTimerRef.current = window.setTimeout(() => {
         speakTimerRef.current = null;
         startSpeaking();
@@ -138,12 +127,10 @@ export function DialogueBox({
     }
   }, []);
 
-  // Reset line index whenever a new dialogue sequence loads.
   useEffect(() => {
     setIndex(0);
   }, [lines]);
 
-  // Automatically read the current line aloud whenever the active line changes and autoSpeak is enabled.
   useEffect(() => {
     if (!lines || lines.length === 0) return;
     const safeIdx = Math.min(index, lines.length - 1);
@@ -156,7 +143,6 @@ export function DialogueBox({
     }
   }, [lines, index, autoSpeak, speakLine, cancelSpeech]);
 
-  // Cancel any active speech synthesis when unmounting to prevent lingering audio.
   useEffect(() => {
     return () => {
       cancelSpeech();
@@ -243,7 +229,7 @@ export function DialogueBox({
         compact ? 'rounded-[24px] pt-8 pb-4 px-5 sm:px-7' : 'rounded-[28px] pt-9 pb-5 px-6 sm:px-9'
       }`}
     >
-      {/* Floating Speaker & Role Pill overlapping the top border */}
+      {}
       <div className="absolute -top-7 left-5 sm:left-8 inline-flex flex-col px-6 py-2 rounded-full bg-gradient-to-b from-[#0A4163] to-[#062940] border-2 border-[#7DE2EE] shadow-lg">
         <span className="text-white font-extrabold tracking-wider uppercase text-sm sm:text-base leading-tight">
           {current.speaker}
@@ -253,7 +239,7 @@ export function DialogueBox({
         </span>
       </div>
 
-      {/* Main Dialogue Copy */}
+      {}
       <p
         className={`text-[#0A2540] font-bold leading-snug tracking-tight ${
           compact ? 'text-base sm:text-lg min-h-[3.25rem]' : 'text-lg sm:text-2xl min-h-[4.75rem]'
@@ -262,10 +248,10 @@ export function DialogueBox({
         {current.text}
       </p>
 
-      {/* Turquoise Divider */}
+      {}
       <div className={compact ? 'my-3.5 border-t border-[#8CE7F0]/75' : 'my-5 border-t border-[#8CE7F0]/75'} />
 
-      {/* Card Footer Navigation */}
+      {}
       <div className="flex items-center justify-between gap-3">
         <button
           type="button"
@@ -301,7 +287,7 @@ export function DialogueBox({
         aria-label="Story dialogue"
       >
         <div className="flex items-end gap-3 sm:gap-5">
-          {/* Character Cutout beside docked card */}
+          {}
           <img
             src={current.avatar}
             alt={current.speaker}
@@ -323,14 +309,14 @@ export function DialogueBox({
       role="dialog"
       aria-label="Story dialogue"
     >
-      {/* Subtle Underwater Light Rays */}
+      {}
       <div
         className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,rgba(125,211,252,0.22),transparent_60%)]"
         aria-hidden="true"
       />
 
       <div className="relative z-10 w-full max-w-6xl mx-auto flex-1 flex flex-col justify-between gap-4">
-        {/* Chapter / Region Banner matching mockup */}
+        {}
         {(title || titleHighlight) && (
           <div className="flex items-center justify-center gap-4 pt-2 sm:pt-4">
             <span
@@ -348,9 +334,9 @@ export function DialogueBox({
           </div>
         )}
 
-        {/* Character + Cream Dialogue Card Stage */}
+        {}
         <div className="flex-1 flex flex-col md:flex-row items-center md:items-end justify-center gap-6 md:gap-10 py-2">
-          {/* Left Character Artwork */}
+          {}
           <div className="flex items-end justify-center shrink-0">
             <img
               src={current.avatar}
@@ -359,7 +345,7 @@ export function DialogueBox({
             />
           </div>
 
-          {/* Right Utility Row + Cream Dialogue Card */}
+          {}
           <div className="w-full max-w-2xl md:self-center">
             {utilityBar}
             {renderCard(false)}

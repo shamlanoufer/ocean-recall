@@ -1,7 +1,4 @@
-/**
- * @fileoverview Personal Explorer Log screen showing the player's chronological
- * dive history (passed, failed, abandoned, and in-progress attempts).
- */
+
 import { ArrowLeft, BookOpen, CheckCircle2, Clock, MinusCircle, XCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -14,7 +11,6 @@ interface ExplorerLogPageProps {
   levels: LevelConfig[];
 }
 
-/** Loads and displays the authenticated explorer's past dive attempts. */
 export function ExplorerLogPage({ levels }: ExplorerLogPageProps) {
   const navigate = useNavigate();
   const [entries, setEntries] = useState<UserLogEntry[]>([]);

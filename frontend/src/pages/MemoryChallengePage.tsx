@@ -1,10 +1,3 @@
-/**
- * @fileoverview Interactive Memory Challenge screen executing the dive loop.
- * Uses `challengeReducer` (`useReducer`) for strict event-driven state transitions,
- * drives observation/recall countdowns from server-configured durations, syncs
- * Web Audio cross-fades to the `'pressure'` track on timed recalls, and reports
- * server-authoritative round outcomes.
- */
 import {
   AlertTriangle,
   ArrowLeft,
@@ -37,7 +30,6 @@ interface MemoryChallengePageProps {
   onProgressUpdated: () => Promise<void>;
 }
 
-/** Coordinates puzzle fetching, timed observation, hidden recall submission, and result screens. */
 export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallengePageProps) {
   const { levelId } = useParams();
   const navigate = useNavigate();
@@ -90,12 +82,10 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
     }
   }, [levelCfg]);
 
-  // Initial mount start
   useEffect(() => {
     void startFreshAttempt();
   }, [startFreshAttempt]);
 
-  // Cross-fade between the region soundscape and timed-answer pressure track
   useEffect(() => {
     if (!levelCfg) return;
     const isTimedPressure =
@@ -180,13 +170,11 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
     handleSubmitRef.current = handleSubmit;
   }, [handleSubmit]);
 
-  // Server-duration-driven countdown loop for OBSERVING and ANSWERING.
-  // Computes elapsed time from `phaseStartedAtMs` to avoid interval drift, and uses
-  // `autoSubmittedRoundRef` to prevent duplicate auto-submissions when an oxygen timer hits zero.
   useEffect(() => {
     const round = state.currentRound;
     if (!round) return;
 
+    // VIDEO T2.5 | Timer events: observation ends -> ANSWERING; answer deadline -> automatic submission.
     if (state.phase === 'OBSERVING') {
       const total = round.observeMs;
       const tick = () => {
@@ -234,7 +222,7 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
       try {
         await api.abandonAttempt(state.attemptId);
       } catch {
-        // Ignore abandon errors on navigation exit.
+
       }
     }
     navigate('/expedition');
@@ -292,7 +280,7 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
           showResultDialogue ? 'pb-64' : ''
         }`}
       >
-        {/* Top Region Header & Controls matching Memory Dive mockup */}
+        {}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-2">
             <button
@@ -332,9 +320,9 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
           </div>
         </div>
 
-        {/* Central Challenge Frame */}
+        {}
         <section className="rounded-[28px] bg-[#FDFBF2] text-[#0C243B] border-2 border-cyan-300/60 shadow-2xl p-5 sm:p-8 flex-1 flex flex-col justify-center">
-          {/* LOADING */}
+          {}
           {(state.phase === 'IDLE' || state.phase === 'LOADING_ROUND') && (
             <div className="py-16 flex flex-col items-center justify-center text-center">
               <div className="w-12 h-12 rounded-full border-4 border-cyan-700/20 border-t-[#0E7490] animate-spin" />
@@ -346,7 +334,7 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
             </div>
           )}
 
-          {/* ERROR SCREEN (FR-GAME-12 & §5.1) */}
+          {}
           {state.phase === 'ERROR' && (
             <div className="py-12 max-w-md mx-auto text-center flex flex-col items-center">
               <div className="w-14 h-14 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center">
@@ -381,13 +369,13 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
             </div>
           )}
 
-          {/* OBSERVING / ANSWERING / SUBMITTING */}
+          {}
           {(state.phase === 'OBSERVING' ||
             state.phase === 'ANSWERING' ||
             state.phase === 'SUBMITTING') &&
             round && (
               <div className="flex flex-col gap-5">
-                {/* Round Header */}
+                {}
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h1 className="text-xl sm:text-2xl font-extrabold text-[#0A2540] tabular-nums">
@@ -426,7 +414,7 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
                   </div>
                 </div>
 
-                {/* Progress Bar */}
+                {}
                 <div className="h-2 w-full rounded-full bg-cyan-900/10 overflow-hidden">
                   <div
                     className="h-full rounded-full bg-[#0E8F8B] transition-[width] duration-75 ease-linear"
@@ -434,7 +422,7 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
                   />
                 </div>
 
-                {/* Main Split: Puzzle / Recall Form + Oxygen Tank */}
+                {}
                 <div className="grid lg:grid-cols-[1fr_184px] gap-5 items-stretch">
                   {state.phase === 'OBSERVING' ? (
                     <div className="rounded-2xl bg-[#19C4CF]/20 border-2 border-[#0FB6C0]/40 p-3 sm:p-4 flex items-center justify-center min-h-[300px] sm:min-h-[360px]">
@@ -467,7 +455,7 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
                       </p>
 
                       <div className="mt-6 w-full max-w-md space-y-3">
-                        {/* Fish Count Stepper */}
+                        {}
                         <div className="rounded-2xl bg-[#072B44] text-white px-4 py-3 flex items-center justify-between gap-3 shadow-md">
                           <div className="flex items-center gap-2.5 font-bold">
                             <Fish className="w-5 h-5 text-cyan-300" />
@@ -514,7 +502,7 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
                           </div>
                         </div>
 
-                        {/* Chest Count Stepper (Levels 2-5) */}
+                        {}
                         {round.asksForChests && (
                           <div className="rounded-2xl bg-[#072B44] text-white px-4 py-3 flex items-center justify-between gap-3 shadow-md">
                             <div className="flex items-center gap-2.5 font-bold">
@@ -598,7 +586,7 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
               </div>
             )}
 
-          {/* ROUND PASSED INTERSTITIAL (Multi-round levels 2-5) */}
+          {}
           {state.phase === 'ROUND_PASSED' && state.lastResult && (
             <div className="py-10 max-w-md mx-auto text-center flex flex-col items-center">
               <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
@@ -627,7 +615,7 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
             </div>
           )}
 
-          {/* LEVEL PASSED SCREEN (§5.1) */}
+          {}
           {state.phase === 'LEVEL_PASSED' && state.lastResult && (
             <div className="py-6 max-w-lg mx-auto text-center flex flex-col items-center">
               <div className="animate-float-slow">
@@ -645,7 +633,7 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
                   : `You completed ${levelCfg.region} cleanly again.`}
               </p>
 
-              {/* Score Breakdown */}
+              {}
               <div className="mt-6 w-full rounded-2xl bg-white border border-slate-200 p-5 text-sm space-y-2.5 shadow-sm">
                 <div className="flex justify-between text-slate-600">
                   <span>Correct Answers</span>
@@ -710,7 +698,7 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
             </div>
           )}
 
-          {/* LEVEL FAILED SCREEN (§5.1) */}
+          {}
           {state.phase === 'LEVEL_FAILED' && state.lastResult && (
             <div className="py-6 max-w-lg mx-auto text-center flex flex-col items-center">
               <div className="w-14 h-14 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center">
@@ -725,7 +713,7 @@ export function MemoryChallengePage({ levels, onProgressUpdated }: MemoryChallen
                   : `One or more counts in Round ${state.lastResult.roundNumber} did not match.`}
               </p>
 
-              {/* Detailed Which-Answer-Was-Wrong Breakdown */}
+              {}
               <div className="mt-6 w-full rounded-2xl bg-white border border-slate-200 p-5 text-sm space-y-3 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-[#0A2540]">Fish Count</span>

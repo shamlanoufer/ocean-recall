@@ -1,14 +1,9 @@
-/**
- * @fileoverview Animated oxygen tank gauge displayed beside the puzzle during
- * observation and timed recall phases (Levels 3-5).
- */
 interface OxygenTankProps {
   phase: 'OBSERVING' | 'ANSWERING' | 'SUBMITTING';
   totalMs: number | null;
   remainingMs: number | null;
 }
 
-/** Visualizes remaining observation or recall time with low-oxygen color warnings (<= 30%). */
 export function OxygenTank({ phase, totalMs, remainingMs }: OxygenTankProps) {
   const hasLimit = totalMs !== null && totalMs > 0 && remainingMs !== null;
   const ratio = hasLimit ? Math.max(0, Math.min(1, remainingMs / totalMs)) : 1;
@@ -42,12 +37,12 @@ export function OxygenTank({ phase, totalMs, remainingMs }: OxygenTankProps) {
         {phase === 'OBSERVING' ? 'OXYGEN' : 'RECALL'}
       </span>
 
-      {/* Visual Oxygen Tank Cylinder */}
+      {}
       <div className="my-4 flex flex-col items-center">
-        {/* Tank Valve */}
+        {}
         <div className="w-7 h-2.5 rounded-t-sm bg-[#F6C453] border border-amber-200/70" />
         <div className="w-4 h-1.5 bg-slate-300" />
-        {/* Tank Body */}
+        {}
         <div className="relative w-16 h-32 rounded-2xl border-2 border-cyan-200/70 bg-[#051B2E] overflow-hidden shadow-inner">
           <div
             className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t ${liquidColor} transition-[height] duration-100 ease-linear`}
@@ -56,7 +51,7 @@ export function OxygenTank({ phase, totalMs, remainingMs }: OxygenTankProps) {
             <div className="absolute top-0 left-0 right-0 h-1.5 bg-white/40" />
           </div>
 
-          {/* Measurement Ticks */}
+          {}
           <div className="absolute inset-0 flex flex-col justify-evenly px-2 pointer-events-none">
             <span className="w-3 h-[1.5px] bg-white/35" />
             <span className="w-4 h-[1.5px] bg-white/35" />

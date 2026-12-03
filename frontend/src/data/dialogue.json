@@ -1,0 +1,283 @@
+{
+  "prologue": [
+    {
+      "speaker": "NARRATOR",
+      "avatar": "/assets/ocean/Nori_the_Blue_Dolphin-3_3caca501.png",
+      "text": "Long ago, the ocean kept its memories in five shining gems, safe inside the Ocean Memory Capsule."
+    },
+    {
+      "speaker": "NARRATOR",
+      "avatar": "/assets/ocean/Nori_the_Blue_Dolphin-3_3caca501.png",
+      "text": "Then came the Great Forgetting. The gems scattered across five regions, and the sea began to lose its stories."
+    },
+    {
+      "speaker": "KAI",
+      "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+      "text": "Every wave sounds like it is trying to remember something."
+    },
+    {
+      "speaker": "ELARA",
+      "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+      "text": "It is, Kai. The legends are fading. A sharp eye and a steady mind can bring them back."
+    },
+    {
+      "speaker": "NORI",
+      "avatar": "/assets/ocean/Nori_the_Blue_Dolphin-3_3caca501.png",
+      "text": "Nori trills, rising."
+    },
+    {
+      "speaker": "KAI",
+      "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+      "text": "Nori says she will carry us. Let us find the first gem."
+    }
+  ],
+  "levels": {
+    "1": {
+      "intro": [
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "The Coastal Shallows are calm, but their memories slip away fast. Watch the fish closely."
+        },
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "How long do I get?"
+        },
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "Only a moment. When the water clears, tell us how many you saw."
+        }
+      ],
+      "passed": [
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "I remembered every one!"
+        },
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "The Dawn Gem glows again. The shallows remember you."
+        },
+        {
+          "speaker": "NORI",
+          "avatar": "/assets/ocean/Nori_the_Blue_Dolphin-3_3caca501.png",
+          "text": "Nori chirps happily."
+        }
+      ],
+      "failed": [
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "The memory faded too soon. It happens to every explorer."
+        },
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "New waters, new fish. Let us try again."
+        }
+      ]
+    },
+    "2": {
+      "intro": [
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "Treasure chests hide among the seagrass here. Count them as well as the fish."
+        },
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "Fish and chests. Three times. Got it."
+        },
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "Every answer must be right to win the gem."
+        }
+      ],
+      "passed": [
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "Six for six. The meadow is whispering again."
+        },
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "The Verdant Gem is yours. Well remembered."
+        }
+      ],
+      "failed": [
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "I lost a chest in the grass."
+        },
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "The meadow keeps its secrets well. Look once more, with fresh eyes."
+        }
+      ]
+    },
+    "3": {
+      "intro": [
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "The coral reef is lively, and the tide will not wait. You must answer before your oxygen runs low."
+        },
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "So I remember fast and answer faster."
+        },
+        {
+          "speaker": "NORI",
+          "avatar": "/assets/ocean/Nori_the_Blue_Dolphin-3_3caca501.png",
+          "text": "Nori hums steadily."
+        }
+      ],
+      "passed": [
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "My heart is racing, but I made it!"
+        },
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "The Ember Gem burns bright. You kept calm under pressure."
+        }
+      ],
+      "failed": [
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "The oxygen ran out before the answer came."
+        },
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "Next time I will count first and doubt later."
+        }
+      ]
+    },
+    "4": {
+      "intro": [
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "The Deep Trench shows five scenes in a row, each shorter than the last."
+        },
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "No time to rest between them, then."
+        },
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "Do not carry one scene into the next. Let each one go."
+        }
+      ],
+      "passed": [
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "Ten answers, all right. The dark feels a little lighter."
+        },
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "The Abyss Gem has returned. One gem remains."
+        }
+      ],
+      "failed": [
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "The scenes blurred together."
+        },
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "The deep does that. Breathe, and dive again."
+        }
+      ]
+    },
+    "5": {
+      "intro": [
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "This is the Lost Ocean Sanctuary, where the last gem rests. The scenes are brief and the clock is tight."
+        },
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "Everything we learned, all at once."
+        },
+        {
+          "speaker": "NORI",
+          "avatar": "/assets/ocean/Nori_the_Blue_Dolphin-3_3caca501.png",
+          "text": "Nori sings a long, soft note."
+        }
+      ],
+      "passed": [
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "That was the last one."
+        },
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "The Memory Gem is restored. You have earned the name Ocean Recall Master."
+        }
+      ],
+      "failed": [
+        {
+          "speaker": "ELARA",
+          "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+          "text": "So close. The sanctuary tests the best of us."
+        },
+        {
+          "speaker": "KAI",
+          "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+          "text": "Then we test it back. One more dive."
+        }
+      ]
+    }
+  },
+  "finale": [
+    {
+      "speaker": "NARRATOR",
+      "avatar": "/assets/ocean/Nori_the_Blue_Dolphin-3_3caca501.png",
+      "text": "One by one, the five gems rise and settle into the Ocean Memory Capsule."
+    },
+    {
+      "speaker": "ELARA",
+      "avatar": "/assets/ocean/Elara_and_the_Turquoise_Staff-2_b54c4d87.png",
+      "text": "The legends are whole again, because you remembered them."
+    },
+    {
+      "speaker": "KAI",
+      "avatar": "/assets/ocean/Kai_s_Island_Adventure_Portrait-1_1d5b66da.png",
+      "text": "We did it, Nori."
+    },
+    {
+      "speaker": "NORI",
+      "avatar": "/assets/ocean/Nori_the_Blue_Dolphin-3_3caca501.png",
+      "text": "Nori circles overhead and the whole sea hums."
+    },
+    {
+      "speaker": "NARRATOR",
+      "avatar": "/assets/ocean/Nori_the_Blue_Dolphin-3_3caca501.png",
+      "text": "And the ocean remembered everything."
+    }
+  ]
+}

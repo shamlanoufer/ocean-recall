@@ -1,4 +1,4 @@
-/** Starts the standalone API. UI serving and frontend tooling belong to frontend/. */
+
 import { createApp } from './app.js';
 
 async function startServer() {

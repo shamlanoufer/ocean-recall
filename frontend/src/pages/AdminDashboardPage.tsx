@@ -1,8 +1,4 @@
-/**
- * @fileoverview Role-restricted Administrator Dashboard (FR-ADM-01..05).
- * Provides explorer account moderation (rename, enable/disable, JWT `token_version`
- * session revocation), leaderboard entry removal, and aggregate per-level telemetry.
- */
+
 import {
   ArrowLeft,
   BarChart3,
@@ -34,7 +30,6 @@ interface AdminDashboardPageProps {
   levels: LevelConfig[];
 }
 
-/** Renders administrative analytics, user account controls, and leaderboard moderation tools. */
 export function AdminDashboardPage({ currentUser, levels }: AdminDashboardPageProps) {
   const navigate = useNavigate();
   const [users, setUsers] = useState<AdminUserSummary[]>([]);
@@ -187,7 +182,7 @@ export function AdminDashboardPage({ currentUser, levels }: AdminDashboardPagePr
           </div>
         )}
 
-        {/* Aggregate KPI Strip */}
+        {}
         {stats && (
           <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="rounded-2xl bg-[#FDFBF2] p-5 border border-cyan-200/70 shadow">
@@ -222,7 +217,7 @@ export function AdminDashboardPage({ currentUser, levels }: AdminDashboardPagePr
           </section>
         )}
 
-        {/* Per-Level Aggregate Statistics (FR-ADM-05) */}
+        {}
         {stats && (
           <section className="rounded-3xl bg-[#FDFBF2] text-[#0C243B] border border-cyan-200/70 shadow-xl overflow-hidden">
             <div className="px-6 py-4 bg-slate-100/80 border-b border-slate-200 flex items-center gap-2">
@@ -271,7 +266,7 @@ export function AdminDashboardPage({ currentUser, levels }: AdminDashboardPagePr
           </section>
         )}
 
-        {/* Explorer Accounts Management (FR-ADM-02..04) */}
+        {}
         <section className="rounded-3xl bg-[#FDFBF2] text-[#0C243B] border border-cyan-200/70 shadow-xl overflow-hidden">
           <div className="px-6 py-4 bg-slate-100/80 border-b border-slate-200 flex items-center gap-2">
             <Users className="w-5 h-5 text-[#0E7490]" />
@@ -417,7 +412,7 @@ export function AdminDashboardPage({ currentUser, levels }: AdminDashboardPagePr
           )}
         </section>
 
-        {/* Leaderboard Moderation (FR-ADM-04) */}
+        {}
         <section className="rounded-3xl bg-[#FDFBF2] text-[#0C243B] border border-cyan-200/70 shadow-xl overflow-hidden">
           <div className="px-6 py-4 bg-slate-100/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-extrabold text-lg">Leaderboard Moderation</h2>

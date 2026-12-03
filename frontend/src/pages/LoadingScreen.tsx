@@ -1,9 +1,6 @@
-/**
- * @fileoverview Initial session hydration splash screen shown while verifying CSRF and auth state.
- */
+
 import { OceanBackdrop } from '../components/OceanBackdrop';
 
-/** Displays a themed underwater spinner during app bootstrap. */
 export function LoadingScreen() {
   return (
     <OceanBackdrop overlayClassName="bg-[#041E32]/60">

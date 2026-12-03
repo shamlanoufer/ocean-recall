@@ -1,9 +1,3 @@
-/**
- * @fileoverview Express REST API router mapping HTTP endpoints to domain services.
- * Keeps controllers thin (high cohesion): validates HTTP parameters, delegates business
- * logic to `AuthService`, `GameService`, and `DataStore`, and translates domain errors
- * into structured JSON responses.
- */
 import { Router, type Request, type Response } from 'express';
 import { AuthError, AuthService, toPublicUser } from './AuthService.js';
 import { getLevelConfig, LEVELS, type AppConfig } from './config.js';
@@ -29,7 +23,6 @@ export interface RouteDependencies {
   config: AppConfig;
 }
 
-/** Centralizes mapping from typed domain/store errors to sanitized HTTP status codes and payloads. */
 function handleError(res: Response, err: unknown): void {
   if (err instanceof AuthError || err instanceof GameError) {
     res.status(err.statusCode).json({ error: err.code, message: err.message });
@@ -54,7 +47,6 @@ function handleError(res: Response, err: unknown): void {
   });
 }
 
-/** Builds the `/api` Express Router with authentication, gameplay, leaderboard, and admin endpoints. */
 export function createApiRouter(deps: RouteDependencies): Router {
   const router = Router();
   const { store, authService, gameService, config } = deps;
@@ -62,7 +54,7 @@ export function createApiRouter(deps: RouteDependencies): Router {
   const authMiddleware = requireAuth(store, config);
   const optionalAuthMiddleware = optionalAuth(store, config);
   const adminOnly = requireRole('admin');
-  // Allow 12 failed login attempts per minute per (IP, username) pair before returning 429.
+
   const loginLimiter = new LoginRateLimiter(12, 60_000);
 
   router.get('/health', (_req: Request, res: Response) => {
@@ -72,8 +64,6 @@ export function createApiRouter(deps: RouteDependencies): Router {
   router.get('/levels', (_req: Request, res: Response) => {
     res.json({ levels: LEVELS });
   });
-
-  // --- Virtual Identity & CSRF ---
 
   router.get('/auth/csrf', (req: Request, res: Response) => {
     const csrfToken = issueCsrfCookie(req, res, config);
@@ -127,8 +117,6 @@ export function createApiRouter(deps: RouteDependencies): Router {
     res.json({ user: toPublicUser(req.user!) });
   });
 
-  // --- Progress & Explorer Log ---
-
   router.get('/progress', authMiddleware, (req: AuthenticatedRequest, res: Response) => {
     try {
       const progress = gameService.getProgress(req.user!.id);
@@ -146,8 +134,6 @@ export function createApiRouter(deps: RouteDependencies): Router {
       handleError(res, err);
     }
   });
-
-  // --- Gameplay Attempts & Rounds ---
 
   router.post('/attempts', authMiddleware, (req: AuthenticatedRequest, res: Response) => {
     try {
@@ -211,8 +197,6 @@ export function createApiRouter(deps: RouteDependencies): Router {
     }
   });
 
-  // --- Public Leaderboard (FR-LB-01..04, NFR-09) ---
-
   router.get('/leaderboard/:level', optionalAuthMiddleware, (req: AuthenticatedRequest, res: Response) => {
     const level = Number(req.params.level);
     if (!Number.isInteger(level) || !getLevelConfig(level)) {
@@ -221,7 +205,7 @@ export function createApiRouter(deps: RouteDependencies): Router {
     }
 
     const rows = store.getLeaderboard(level, 10);
-    // Expose strictly rank, username, and score publicly (FR-LB-03).
+
     const entries = rows.map((row) => ({
       rank: row.rank,
       username: row.username,
@@ -243,8 +227,7 @@ export function createApiRouter(deps: RouteDependencies): Router {
     });
   });
 
-  // --- Admin Dashboard & Moderation (FR-ADM-01..05) ---
-
+  // VIDEO T1.4 | Optional limitation: admin routes call Store directly; an AdminService could separate this.
   router.get('/admin/users', authMiddleware, adminOnly, (_req: AuthenticatedRequest, res: Response) => {
     const users = store.listUsers();
     res.json({ users });

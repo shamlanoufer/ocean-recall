@@ -1,7 +1,4 @@
-/**
- * @fileoverview Landing title screen for Ocean Recall.
- * Supports keyboard quick-launch (Enter/Space) and initializes Web Audio on user interaction.
- */
+
 import { LogIn, Play, Trophy, UserPlus } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -15,7 +12,6 @@ interface TitlePageProps {
   user: AuthUser | null;
 }
 
-/** Renders the main Ocean Recall title screen and primary navigation actions. */
 export function TitlePage({ user }: TitlePageProps) {
   const navigate = useNavigate();
   const [showPrologue, setShowPrologue] = useState(false);
@@ -48,7 +44,7 @@ export function TitlePage({ user }: TitlePageProps) {
           showPrologue ? 'pb-52' : ''
         }`}
       >
-        {/* Subtle floating bubbles */}
+        {}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <span className="animate-bubble w-3 h-3 rounded-full border border-white/40 bg-white/10 absolute left-[18%] bottom-[22%]" />
           <span
@@ -66,7 +62,7 @@ export function TitlePage({ user }: TitlePageProps) {
             A Memory Adventure
           </p>
 
-          {/* Bespoke Title Lockup matching mockup */}
+          {}
           <h1 className="mt-3 select-none leading-[0.94] tracking-tight drop-shadow-[0_8px_24px_rgba(2,20,38,0.55)]">
             <span className="block text-6xl sm:text-7xl md:text-8xl font-extrabold text-[#FCE18D]">
               OCEAN

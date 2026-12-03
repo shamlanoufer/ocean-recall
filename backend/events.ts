@@ -1,10 +1,4 @@
-/**
- * @fileoverview Strongly typed in-process Event Bus for domain events.
- * Supports the Event-Driven Programming theme by decoupling core gameplay scoring
- * (`GameService`) from downstream side effects such as audit logging and telemetry.
- */
-
-/** Strongly typed map linking every domain event name to its immutable payload schema. */
+// VIDEO T2.1 | Typed event payloads are checked at compile time, not at runtime.
 export interface DomainEventMap {
   'round.scored': {
     attemptId: number;
@@ -46,16 +40,9 @@ export interface DomainEventMap {
 export type DomainEventName = keyof DomainEventMap;
 export type EventHandler<K extends DomainEventName> = (payload: DomainEventMap[K]) => void;
 
-/**
- * In-process Event Bus supporting decoupled domain event publishing and subscription (FR-EVT-01 / FR-EVT-02).
- * Publishers emit events without knowing which subscribers are listening, keeping module coupling low.
- */
 export class EventBus {
   private listeners = new Map<DomainEventName, Set<EventHandler<any>>>();
 
-  /**
-   * Registers a handler for a specific domain event and returns an unsubscribe cleanup function.
-   */
   subscribe<K extends DomainEventName>(event: K, handler: EventHandler<K>): () => void {
     let set = this.listeners.get(event);
     if (!set) {
@@ -68,10 +55,7 @@ export class EventBus {
     };
   }
 
-  /**
-   * Synchronously dispatches an event to all registered listeners.
-   * Wraps each subscriber in a try/catch so a failing listener never breaks gameplay scoring.
-   */
+  // VIDEO T2.3 | Synchronous listener errors are caught; slow listeners still delay requests.
   publish<K extends DomainEventName>(event: K, payload: DomainEventMap[K]): void {
     const set = this.listeners.get(event);
     if (!set) return;
@@ -79,23 +63,20 @@ export class EventBus {
       try {
         handler(payload);
       } catch (err) {
+
         console.error(`[EventBus] Subscriber error for "${event}":`, err);
       }
     }
   }
 
-  /** Removes all active event subscriptions (useful for test isolation). */
   clear(): void {
     this.listeners.clear();
   }
 }
 
-/**
- * Attaches structured server-side audit log listeners for all gameplay lifecycle events.
- * @param silent Disables console output during automated test runs.
- */
 export function registerAuditSubscribers(bus: EventBus, silent = false): void {
   if (silent) return;
+  // VIDEO T2.4 | Audit subscriber reacts to the event; console logging is not durable delivery.
   bus.subscribe('round.scored', (payload) => {
     console.info(
       `[EventBus] round.scored user=${payload.userId} attempt=${payload.attemptId} level=${payload.level} round=${payload.roundNumber} pts=${payload.pointsCorrect + payload.speedPoints}`

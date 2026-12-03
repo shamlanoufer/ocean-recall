@@ -1,34 +1,37 @@
 # Ocean Recall
 
-An underwater memory adventure with five regions, saved player progress, memory gems, leaderboards, and an administrator dashboard.
+A five region underwater memory adventure with saved accounts, gems, scores, leaderboards, and administrator controls.
 
-## Start the game
+## Run from Command Prompt
 
-From this folder in Command Prompt:
+Extract the ZIP, open Command Prompt in the `OceanRecall` folder, then run:
 
 ```cmd
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Keep the terminal open. Press Ctrl+C to stop both servers. Run `npm ci` only for the first setup or after dependency changes, with the app stopped.
+On first setup, the root `npm ci` installs the backend and frontend dependencies automatically. Run it with the app stopped. Afterwards use only `npm run dev`.
 
-Use Node.js 22.22.2 or newer in the Node.js 22 release line, or a supported newer release. Internet access is required for the Fish Game API and hosted fonts.
+Open http://localhost:3000. The frontend runs on port 3000 and forwards `/api` requests to the backend on port 3001. Keep the terminal open; Ctrl+C stops both. Use a supported Node release such as Node 22.22.2 or later within the Node 22 line. New Fish API puzzles require internet access.
 
-## Frontend and backend separation
+## Two application folders
 
-- `frontend/src/`: React screens, user interaction, audio, story, and frontend API client.
-- `frontend/public/`: artwork used by the game.
-- `frontend/vite.config.ts`: frontend server and API proxy settings.
-- `backend/`: Express API, authentication, game rules, scoring, puzzle provider, events, and SQLite access.
-- `backend/index.ts`: standalone backend entry point. It does not import React or Vite.
-- `data/ocean_recall.db`: accounts, password hashes, attempts, scores, and gems.
-- `scripts/run.mjs`: launches the two independent servers together.
-- `tests/`: automated regression checks, retained as verification evidence.
+- `frontend/src/`: screens, components, browser API client, state, audio, story, and styles.
+- `frontend/public/`: artwork used in the game.
+- `frontend/tests/`: dialogue and reducer tests.
+- `frontend/package.json`, lockfile, and configuration: frontend dependencies and tooling.
+- `backend/`: Express API modules, authentication, rules, scoring, events, and SQLite store.
+- `backend/data/ocean_recall.db`: saved accounts, progress, and scores.
+- `backend/tests/`: API and server unit tests.
+- `backend/scripts/run.mjs`: combined launcher for the two independent processes.
+- `backend/exports/`: previous ZIPs and backups, kept locally and omitted from the clean sharing ZIP.
 
-The frontend runs on port 3000. The backend runs on port 3001. The frontend sends `/api` requests through its proxy to the backend. Cookies therefore remain on the browser's frontend origin. Frontend source does not import backend modules; communication uses HTTP and JSON. Both sides share one root dependency installation for convenient setup.
+The root contains this README, a small package/lockfile to coordinate commands, and `ATTRIBUTION.md`, which records sources and AI use. Preparation notes and recording material are kept outside this clean source ZIP. Installed dependencies live inside the frontend and backend folders. Frontend source communicates through HTTP contracts rather than importing backend modules.
 
-To run them separately, open two terminals in this root folder:
+## Run each side separately
+
+Use separate terminals, both starting in this project root:
 
 ```cmd
 npm run dev:backend
@@ -38,29 +41,27 @@ npm run dev:backend
 npm run dev:frontend
 ```
 
-This separation illustrates low coupling through the API contract. Backend services also depend on replaceable database and puzzle-provider interfaces, allowing tests to substitute an isolated database and puzzle source.
+Alternatively run `npm ci` and `npm run dev` inside each application folder. Do not start another combined instance at the same time.
 
-## Configuration
-
-Optional: copy `.env.example` to `.env` in this root folder. Configure security secrets and initial administrator credentials before deployment. `PORT` controls the backend port; `FRONTEND_PORT` controls the frontend port. `API_PROXY_TARGET` optionally selects a backend on another host. The default database path is `./data/ocean_recall.db`; run commands from this root folder.
-
-## Checks and built version
+## Checks and built demonstration
 
 ```cmd
-npm run lint
 npm test
+npm run lint
 npm run build
 npm start
 ```
 
-`npm run build` creates `frontend/dist/`. `npm start` starts the backend and serves the built frontend with Vite preview for local demonstration. Vite preview is not intended as a public production server. For public hosting, deploy the frontend build to a static web server that proxies `/api` to the backend, enable HTTPS, and configure production secrets.
+The test command runs 13 backend tests and 7 frontend tests, for 20 total. TypeScript checking is separate. Build generates `frontend/dist/`; start serves the built frontend with Vite preview and starts the API for local demonstration. Vite preview is not a public production hosting server.
 
-## Saved accounts and backups
+## Configuration and saved data
 
-Accounts and progress live in the SQLite database, not in source files. The packaged ZIP includes a consistent database snapshot. Accounts created after packaging require a fresh backup.
+Optional environment settings belong in `backend/.env` and `frontend/.env`; copy each side's `.env.example`. The combined launcher shares backend environment settings with its children. With independent terminals, configure `API_PROXY_TARGET` in the frontend if changing the API port.
 
-Stop the app before manually copying the whole `data/` folder. Do not delete the `.db-wal` or `.db-shm` files while the app is running. Restore only with the app stopped, and keep a copy of newer data before replacing it.
+The backend resolves its default SQLite path relative to its own folder, so launching from either the root or backend folder uses the same saved database. A relative `DATABASE_PATH` is also resolved from the backend folder. Configure security secrets and initial admin credentials before any public deployment.
 
-## External services and libraries
+The clean ZIP includes a consistent snapshot of `backend/data/ocean_recall.db`. It contains current accounts/progress, not live synchronization with other copies. Accounts created after packaging need a fresh backup. Stop the app before manually copying the whole database folder; do not delete WAL files while it is running.
 
-Puzzles come from Marc Conrad's Fish Game API: https://marcconrad.com/uob/fish/doc.php. Runtime and development libraries are listed in `package.json` and locked in `package-lock.json`.
+## External integration
+
+Puzzles use Marc Conrad's Fish Game API at https://marcconrad.com/uob/fish/doc.php. Both packages and their lockfiles list required libraries and exact resolved versions.

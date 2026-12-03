@@ -1,7 +1,4 @@
-/**
- * @fileoverview Central Expedition Map hub displaying the player's five Memory Gem slots,
- * sequential region unlock status, best scores per level, and Sanctuary Finale entry.
- */
+
 import { CheckCircle2, ChevronRight, Lock, Sparkles } from 'lucide-react';
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -18,7 +15,6 @@ interface ExpeditionMapPageProps {
   onRefreshProgress: () => Promise<void>;
 }
 
-/** Renders the explorer's gem collection progress and interactive 5-region dive selector. */
 export function ExpeditionMapPage({
   user,
   levels,
@@ -39,7 +35,7 @@ export function ExpeditionMapPage({
   return (
     <OceanBackdrop overlayClassName="bg-gradient-to-b from-[#073B5C]/45 via-[#062C46]/55 to-[#031626]/85">
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-8 flex flex-col justify-between gap-8">
-        {/* Top Greeting + Gem Board */}
+        {}
         <div className="grid lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-6 text-white">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
@@ -73,7 +69,7 @@ export function ExpeditionMapPage({
             </div>
           </div>
 
-          {/* Memory Gems Panel */}
+          {}
           <div className="lg:col-span-6 rounded-3xl bg-[#052942]/75 backdrop-blur-md border border-cyan-300/25 p-5 sm:p-6 text-white shadow-xl">
             <div className="flex items-center justify-between gap-4">
               <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#F6C453]/60" />
@@ -121,7 +117,7 @@ export function ExpeditionMapPage({
           </div>
         </div>
 
-        {/* Region Cards */}
+        {}
         <section aria-labelledby="choose-dive-heading">
           <div className="mb-4 flex items-baseline justify-between gap-4">
             <div>
@@ -152,7 +148,7 @@ export function ExpeditionMapPage({
                     unlocked ? 'hover:-translate-y-1' : ''
                   } ${cardColors}`}
                 >
-                  {/* Arched Illustration Window */}
+                  {}
                   <div className="relative p-2.5 pb-0">
                     <div className="relative h-44 sm:h-48 w-full rounded-t-[120px] rounded-b-xl overflow-hidden bg-[#062942]">
                       <img
@@ -177,7 +173,7 @@ export function ExpeditionMapPage({
                     </div>
                   </div>
 
-                  {/* Card Details */}
+                  {}
                   <div className="p-4 pt-3 flex-1 flex flex-col items-center text-center justify-between gap-3">
                     <div>
                       <h3 className="text-lg font-extrabold leading-snug">{lvl.region}</h3>

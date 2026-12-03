@@ -1,11 +1,4 @@
-/**
- * @fileoverview Procedural Web Audio API soundscape and SFX engine.
- * Synthesizes depth-aware underwater music, filtered pink-noise ocean currents,
- * and gameplay cues entirely in-browser without external audio asset dependencies,
- * smoothly cross-fading between tracks on level or game-state changes.
- */
 
-/** Named soundscape presets mapped to routes, dive depth, countdown pressure, and finale state. */
 export type SoundscapeMode =
   | 'title'
   | 'expedition'
@@ -18,7 +11,6 @@ export type SoundscapeMode =
   | 'finale-dormant'
   | 'finale-awakened';
 
-/** Acoustic synthesis parameters defining each soundscape's mood and depth. */
 interface SoundscapeProfile {
   chords: number[][];
   melody: number[];
@@ -34,7 +26,7 @@ interface SoundscapeProfile {
 
 const SOUNDSCAPE_PROFILES: Record<SoundscapeMode, SoundscapeProfile> = {
   title: {
-    // Warm pelagic Dmaj9 wash
+
     chords: [
       [146.83, 220.0, 293.66, 369.99],
       [123.47, 185.0, 246.94, 329.63],
@@ -52,7 +44,7 @@ const SOUNDSCAPE_PROFILES: Record<SoundscapeMode, SoundscapeProfile> = {
     oceanFloorFreq: 380,
   },
   expedition: {
-    // Buoyant explorer Lydian drift
+
     chords: [
       [130.81, 196.0, 246.94, 329.63],
       [146.83, 220.0, 293.66, 369.99],
@@ -70,7 +62,7 @@ const SOUNDSCAPE_PROFILES: Record<SoundscapeMode, SoundscapeProfile> = {
     oceanFloorFreq: 420,
   },
   'level-1': {
-    // Coastal Shallows: bright sunlit tropical shimmer
+
     chords: [
       [196.0, 246.94, 293.66, 369.99],
       [164.81, 246.94, 293.66, 392.0],
@@ -88,7 +80,7 @@ const SOUNDSCAPE_PROFILES: Record<SoundscapeMode, SoundscapeProfile> = {
     oceanFloorFreq: 480,
   },
   'level-2': {
-    // Seagrass Meadow: calm swaying emerald currents
+
     chords: [
       [174.61, 220.0, 261.63, 329.63],
       [146.83, 220.0, 261.63, 349.23],
@@ -106,7 +98,7 @@ const SOUNDSCAPE_PROFILES: Record<SoundscapeMode, SoundscapeProfile> = {
     oceanFloorFreq: 350,
   },
   'level-3': {
-    // Coral Kingdom: lively rhythmic reef current
+
     chords: [
       [138.59, 207.65, 246.94, 329.63],
       [110.0, 164.81, 220.0, 277.18],
@@ -124,7 +116,7 @@ const SOUNDSCAPE_PROFILES: Record<SoundscapeMode, SoundscapeProfile> = {
     oceanFloorFreq: 320,
   },
   'level-4': {
-    // Deep Trench: abyssal sub-bass and sparse sonar chimes
+
     chords: [
       [82.41, 123.47, 164.81, 196.0],
       [73.42, 110.0, 146.83, 174.61],
@@ -142,7 +134,7 @@ const SOUNDSCAPE_PROFILES: Record<SoundscapeMode, SoundscapeProfile> = {
     oceanFloorFreq: 210,
   },
   'level-5': {
-    // Lost Ocean Sanctuary: ancient cathedral suspended fifths
+
     chords: [
       [98.0, 146.83, 220.0, 293.66],
       [87.31, 130.81, 196.0, 261.63],
@@ -160,7 +152,7 @@ const SOUNDSCAPE_PROFILES: Record<SoundscapeMode, SoundscapeProfile> = {
     oceanFloorFreq: 260,
   },
   pressure: {
-    // Timed Answer Countdown (Levels 3-5): urgent rhythmic sonar pulse
+
     chords: [
       [110.0, 164.81, 220.0, 261.63],
       [103.83, 155.56, 207.65, 261.63],
@@ -178,7 +170,7 @@ const SOUNDSCAPE_PROFILES: Record<SoundscapeMode, SoundscapeProfile> = {
     oceanFloorFreq: 300,
   },
   'finale-dormant': {
-    // Quiet expectant temple stillness
+
     chords: [
       [98.0, 146.83, 220.0],
       [87.31, 130.81, 196.0],
@@ -194,7 +186,7 @@ const SOUNDSCAPE_PROFILES: Record<SoundscapeMode, SoundscapeProfile> = {
     oceanFloorFreq: 200,
   },
   'finale-awakened': {
-    // Luminous major-9 ocean restoration celebration
+
     chords: [
       [146.83, 220.0, 293.66, 369.99, 440.0],
       [196.0, 246.94, 293.66, 369.99, 440.0],
@@ -224,10 +216,6 @@ interface ActiveTrack {
 
 const CROSSFADE_SECONDS = 1.4;
 
-/**
- * Dynamic Web Audio API Soundscape & SFX Engine.
- * Cross-fades smoothly between region and game-state tracks using parallel GainNodes.
- */
 class OceanAudioEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
@@ -246,10 +234,6 @@ class OceanAudioEngine {
     }
   }
 
-  /**
-   * Lazily creates and resumes the Web Audio `AudioContext` and master/music/SFX gain bus
-   * inside a user-gesture call stack to satisfy browser autoplay policies.
-   */
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
     if (!this.ctx) {
@@ -278,7 +262,6 @@ class OceanAudioEngine {
     return this.ctx;
   }
 
-  /** Generates a looping 3-second pink-noise buffer using Paul Kellet's filter approximation. */
   private buildPinkNoiseBuffer(ctx: AudioContext): AudioBuffer {
     const length = ctx.sampleRate * 3;
     const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
@@ -330,9 +313,6 @@ class OceanAudioEngine {
     }
   }
 
-  /**
-   * Transitions smoothly between dynamic soundscapes using Web Audio API GainNode cross-fades.
-   */
   setSoundscape(mode: SoundscapeMode): void {
     if (mode === this.currentMode && this.activeTrack && !this.activeTrack.stopped) {
       return;
@@ -340,7 +320,7 @@ class OceanAudioEngine {
     this.currentMode = mode;
 
     if (this.muted) {
-      // Update target mode while muted; if an active track exists silently swap so unmuting plays the new mode.
+
       if (this.activeTrack) {
         this.fadeOutAndDispose(this.activeTrack, 0.25);
         this.activeTrack = null;
@@ -357,10 +337,6 @@ class OceanAudioEngine {
     this.startTrack(mode, true);
   }
 
-  /**
-   * Cancels scheduled timers on the outgoing track, ramps its dedicated `GainNode` down
-   * over `durationSec`, and disconnects its Web Audio nodes once silent.
-   */
   private fadeOutAndDispose(track: ActiveTrack, durationSec: number): void {
     track.stopped = true;
     if (track.timerId !== null) {
@@ -380,7 +356,7 @@ class OceanAudioEngine {
       track.gainNode.gain.setValueAtTime(Math.max(0.0001, track.gainNode.gain.value), now);
       track.gainNode.gain.linearRampToValueAtTime(0.0001, now + durationSec);
     } catch {
-      // Ignore already disposed gain node
+
     }
 
     window.setTimeout(() => {
@@ -389,15 +365,11 @@ class OceanAudioEngine {
         track.oceanSource?.disconnect();
         track.gainNode.disconnect();
       } catch {
-        // Already stopped
+
       }
     }, (durationSec + 0.15) * 1000);
   }
 
-  /**
-   * Starts a new procedural soundscape track on its own `GainNode` bus and ramps it in,
-   * running concurrently with any fading-out previous track for a seamless cross-fade.
-   */
   private startTrack(mode: SoundscapeMode, crossFadeIn: boolean): void {
     const ctx = this.ensureContext();
     if (!ctx || !this.musicGain) return;
@@ -415,7 +387,6 @@ class OceanAudioEngine {
     }
     trackGain.connect(this.musicGain);
 
-    // Subtle underwater ambient current layer filtered per depth
     let oceanSource: AudioBufferSourceNode | null = null;
     if (this.noiseBuffer) {
       oceanSource = ctx.createBufferSource();
@@ -453,7 +424,6 @@ class OceanAudioEngine {
       const t = this.ctx.currentTime;
       const chord = profile.chords[stepIndex % profile.chords.length];
 
-      // Ambient harmonic pad
       chord.forEach((freq, idx) => {
         if (!this.ctx) return;
         const osc = this.ctx.createOscillator();
@@ -481,7 +451,6 @@ class OceanAudioEngine {
         osc.stop(t + stepSec + 0.25);
       });
 
-      // Melodic underwater droplets
       const noteA = profile.melody[(stepIndex * 2) % profile.melody.length];
       const noteB = profile.melody[(stepIndex * 2 + 1) % profile.melody.length];
       this.playDropletOnTrack(
@@ -505,7 +474,6 @@ class OceanAudioEngine {
 
     scheduleStep();
 
-    // Subtle sonar / oxygen pulse for timed or deep levels
     if (profile.hasPulse) {
       const intervalMs = mode === 'pressure' ? 750 : 1400;
       track.pulseTimerId = window.setInterval(() => {

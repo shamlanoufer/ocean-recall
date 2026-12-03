@@ -1,7 +1,4 @@
-/**
- * @fileoverview Pre-dive briefing screen showing region depth, observation window,
- * round count, answer deadline rules, and lock state before entering the challenge.
- */
+
 import { ArrowLeft, Clock, Eye, Lock, Target } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -18,7 +15,6 @@ interface LevelIntroPageProps {
   progress: ProgressSnapshot | null;
 }
 
-/** Displays level rules and launches the live Memory Challenge for unlocked regions. */
 export function LevelIntroPage({ levels, progress }: LevelIntroPageProps) {
   const { levelId } = useParams();
   const navigate = useNavigate();
@@ -93,9 +89,9 @@ export function LevelIntroPage({ levels, progress }: LevelIntroPageProps) {
           </div>
         </div>
 
-        {/* Main Split Card matching Elegant Seagrass Meadow mockup */}
+        {}
         <section className="mt-6 rounded-[28px] bg-[#FDFBF2] text-[#0C243B] shadow-2xl overflow-hidden grid md:grid-cols-12 border border-white/60">
-          {/* Left Artwork */}
+          {}
           <div className="md:col-span-5 relative min-h-[240px] md:min-h-[380px] bg-[#062B44]">
             <img
               src={LEVEL_ARTWORK[levelCfg.level]}
@@ -114,7 +110,7 @@ export function LevelIntroPage({ levels, progress }: LevelIntroPageProps) {
             </div>
           </div>
 
-          {/* Right Rules Breakdown (FR-UI-02: strictly level name, region, and rules) */}
+          {}
           <div className="md:col-span-7 p-6 sm:p-9 flex flex-col justify-between gap-6">
             <div>
               <h2 className="text-3xl font-extrabold tracking-tight text-[#0A2540]">

@@ -1,9 +1,4 @@
-/**
- * @fileoverview Ocean Memory Sanctuary Finale screen unlocked after earning all 5 Memory Gems.
- * Cross-fades Web Audio from `'finale-dormant'` to `'finale-awakened'` when the player
- * activates the pentagonal Ocean Memory Seal, revealing the combined score summary and
- * marine conservation awareness message.
- */
+
 import { ArrowLeft, HeartHandshake, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -20,7 +15,6 @@ interface FinalePageProps {
   onRefreshProgress: () => Promise<void>;
 }
 
-/** Renders the locked or awakened Ocean Memory Sanctuary finale. */
 export function FinalePage({ levels, progress, onRefreshProgress }: FinalePageProps) {
   const navigate = useNavigate();
   const [awakened, setAwakened] = useState(false);
@@ -128,7 +122,7 @@ export function FinalePage({ levels, progress, onRefreshProgress }: FinalePagePr
             : 'All five gems are ready. Bring the ocean back to life.'}
         </p>
 
-        {/* Interactive Pentagonal Ocean Memory Seal */}
+        {}
         <div className="my-7 relative flex items-center justify-center">
           {awakened && (
             <div
@@ -143,7 +137,7 @@ export function FinalePage({ levels, progress, onRefreshProgress }: FinalePagePr
             className="relative z-10 drop-shadow-[0_14px_30px_rgba(0,0,0,0.65)]"
             aria-label="Five-Gem Ocean Memory Seal"
           >
-            {/* Outer Bronze/Gold Ring */}
+            {}
             <circle
               cx="130"
               cy="130"
@@ -163,7 +157,7 @@ export function FinalePage({ levels, progress, onRefreshProgress }: FinalePagePr
               strokeDasharray="6 6"
             />
 
-            {/* 5 Faceted Gem Sockets arranged in a pentagon */}
+            {}
             {[1, 2, 3, 4, 5].map((lvl, index) => {
               const angleDeg = -90 + index * 72;
               const rad = (angleDeg * Math.PI) / 180;
@@ -199,7 +193,7 @@ export function FinalePage({ levels, progress, onRefreshProgress }: FinalePagePr
               );
             })}
 
-            {/* Center Compass Emblem */}
+            {}
             <circle
               cx="130"
               cy="130"
@@ -231,7 +225,7 @@ export function FinalePage({ levels, progress, onRefreshProgress }: FinalePagePr
           </div>
         ) : (
           <div className="w-full max-w-2xl space-y-5">
-            {/* Total Score Summary across all 5 levels */}
+            {}
             <div className="rounded-3xl bg-[#FDFBF2] text-[#0C243B] p-6 shadow-2xl border border-amber-200/70">
               <h2 className="text-lg font-extrabold text-[#0A2540]">
                 Expedition Score Summary
@@ -259,7 +253,7 @@ export function FinalePage({ levels, progress, onRefreshProgress }: FinalePagePr
               </div>
             </div>
 
-            {/* Environmental Ocean Protection Message */}
+            {}
             <div className="rounded-3xl bg-[#042840]/90 border border-cyan-300/35 p-5 sm:p-6 text-left flex items-start gap-4 shadow-xl">
               <div className="w-11 h-11 rounded-2xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0">
                 <HeartHandshake className="w-6 h-6" />

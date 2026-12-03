@@ -1,9 +1,3 @@
-/**
- * @fileoverview Centralized HTTP client for the Ocean Recall REST API.
- * Encapsulates cookie-based session credentials (`credentials: 'include'`),
- * automatic `X-CSRF-Token` injection on mutations, single-retry CSRF recovery,
- * and typed `ApiError` propagation.
- */
 import type {
   AdminLeaderboardEntry,
   AdminStatsResponse,
@@ -18,7 +12,6 @@ import type {
   UserLogEntry,
 } from '../types/game';
 
-/** Structured client-side error wrapping HTTP status codes and server error codes. */
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -30,7 +23,6 @@ export class ApiError extends Error {
   }
 }
 
-// In-memory cache used as a fallback when embedded iframe privacy rules block reading document.cookie.
 let csrfTokenCache: string | null = null;
 
 function readCookie(name: string): string | null {
@@ -40,10 +32,6 @@ function readCookie(name: string): string | null {
   return match ? decodeURIComponent(match[1]) : null;
 }
 
-/**
- * Retrieves an HMAC-signed CSRF token from the `or_csrf` cookie, memory cache,
- * or `/api/auth/csrf` endpoint.
- */
 export async function ensureCsrfToken(forceRefresh = false): Promise<string> {
   if (!forceRefresh) {
     const fromCookie = readCookie('or_csrf');
@@ -66,10 +54,6 @@ export async function ensureCsrfToken(forceRefresh = false): Promise<string> {
   return data.csrfToken;
 }
 
-/**
- * Internal fetch wrapper that attaches cookies, CSRF headers for writes,
- * and refreshes the CSRF token once if a 403 CSRF mismatch occurs.
- */
 async function request<T>(
   path: string,
   options: {
@@ -109,7 +93,7 @@ async function request<T>(
         shouldRetry = false;
       }
     } catch {
-      // Proxy (e.g. nginx error_page 403) may intercept body; refresh CSRF and retry once.
+
       shouldRetry = true;
     }
 
@@ -140,7 +124,6 @@ async function request<T>(
   return data as T;
 }
 
-/** Typed REST API facade grouped by domain (Auth, Progression, Gameplay, Admin). */
 export const api = {
   getLevels: () => request<{ levels: LevelConfig[] }>('/api/levels'),
   getMe: () => request<{ user: AuthUser }>('/api/auth/me'),

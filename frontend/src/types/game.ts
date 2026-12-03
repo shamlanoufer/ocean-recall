@@ -1,18 +1,12 @@
-/**
- * @fileoverview Shared TypeScript Data Transfer Object (DTO) contracts consumed by
- * the frontend API client, state reducer, and page components.
- * Mirrors the sanitized JSON payloads emitted by the Express backend.
- */
+
 export type UserRole = 'player' | 'admin';
 
-/** Sanitized authenticated explorer identity (never includes credential hashes). */
 export interface AuthUser {
   id: number;
   username: string;
   role: UserRole;
 }
 
-/** Rule and UI metadata for one of the five Ocean Recall expedition regions. */
 export interface LevelConfig {
   level: number;
   title: string;

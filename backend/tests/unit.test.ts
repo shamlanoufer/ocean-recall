@@ -1,16 +1,11 @@
-/**
- * @fileoverview Pure unit tests verifying Ocean Recall business invariants:
- * exact level score ceilings (250/850/850/1350/1350), deadline enforcement,
- * Fish Game API Base64 normalization & URL leak rejection, and `challengeReducer` guards.
- */
+
 import { describe, expect, it } from 'vitest';
-import { getLevelConfig, LEVELS, SCORING_CONFIG } from '../backend/config.js';
+import { getLevelConfig, LEVELS, SCORING_CONFIG } from '../config.js';
 import {
   normalizePuzzleImageBase64,
   validateFishApiPayload,
-} from '../backend/FishPuzzleProvider.js';
-import { calculateRoundScore } from '../backend/GameService.js';
-import { challengeReducer, createInitialChallengeState } from '../frontend/src/state/gameReducer.js';
+} from '../FishPuzzleProvider.js';
+import { calculateRoundScore } from '../GameService.js';
 
 describe('Level Configuration & Scoring Maximums (FR-SCORE-05)', () => {
   it('defines five levels matching SRS rules', () => {
@@ -33,7 +28,7 @@ describe('Level Configuration & Scoring Maximums (FR-SCORE-05)', () => {
           givenFish: 5,
           givenChests: levelCfg.asksForChests ? 2 : null,
           observeEndsAt,
-          answeredAt: observeEndsAt, // 0ms elapsed -> full speed bonus
+          answeredAt: observeEndsAt,
           deadlineToleranceMs: 500,
         });
         expect(res.allCorrect).toBe(true);
@@ -50,7 +45,6 @@ describe('Level Configuration & Scoring Maximums (FR-SCORE-05)', () => {
     const level3 = getLevelConfig(3)!;
     const observeEndsAt = 10_000;
 
-    // Within deadline + tolerance (15,000 + 500 = 15,500) -> succeeds with 0 speed bonus
     const justInTime = calculateRoundScore({
       levelConfig: level3,
       expectedFish: 4,
@@ -66,7 +60,6 @@ describe('Level Configuration & Scoring Maximums (FR-SCORE-05)', () => {
     expect(justInTime.speedPoints).toBe(0);
     expect(justInTime.pointsCorrect).toBe(200);
 
-    // Past deadline + tolerance -> timedOut
     const late = calculateRoundScore({
       levelConfig: level3,
       expectedFish: 4,
@@ -129,49 +122,5 @@ describe('FishPuzzleProvider Normalization & Validation', () => {
     expect(valid.fish).toBe(6);
     expect(valid.chest).toBe(2);
     expect(valid.imageBase64.startsWith('data:image/png;base64,')).toBe(true);
-  });
-});
-
-describe('Client challengeReducer State Machine (FR-UI-03, FR-GAME-09)', () => {
-  const sampleRound = {
-    attemptId: 1,
-    roundId: 10,
-    roundNumber: 1,
-    totalRounds: 3,
-    level: 2,
-    observeMs: 8000,
-    answerLimitMs: null,
-    bonusWindowMs: 15000,
-    asksForChests: true,
-    imageBase64: 'data:image/png;base64,abc',
-  };
-
-  it('ignores stale OBSERVATION_ENDED events for wrong roundId or wrong phase', () => {
-    let state = createInitialChallengeState(2);
-    state = challengeReducer(state, { type: 'START_LOADING', attemptId: 1, level: 2 });
-    state = challengeReducer(state, { type: 'ROUND_LOADED', round: sampleRound, nowMs: 1000 });
-    expect(state.phase).toBe('OBSERVING');
-
-    // Stale roundId ignored
-    const afterStale = challengeReducer(state, {
-      type: 'OBSERVATION_ENDED',
-      roundId: 999,
-      nowMs: 9000,
-    });
-    expect(afterStale.phase).toBe('OBSERVING');
-
-    // Matching roundId transitions to ANSWERING
-    const answering = challengeReducer(state, {
-      type: 'OBSERVATION_ENDED',
-      roundId: 10,
-      nowMs: 9000,
-    });
-    expect(answering.phase).toBe('ANSWERING');
-
-    // Duplicate SUBMIT_STARTED ignored once SUBMITTING
-    const submitting = challengeReducer(answering, { type: 'SUBMIT_STARTED', roundId: 10 });
-    expect(submitting.phase).toBe('SUBMITTING');
-    const duplicate = challengeReducer(submitting, { type: 'SUBMIT_STARTED', roundId: 10 });
-    expect(duplicate).toBe(submitting);
   });
 });

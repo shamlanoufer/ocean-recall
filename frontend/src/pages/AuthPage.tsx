@@ -1,8 +1,4 @@
-/**
- * @fileoverview Explorer Login and Registration view.
- * Implements Virtual Identity onboarding using Username + Password only
- * (omitting email collection to uphold NFR-09 data minimization).
- */
+
 import { ArrowLeft, Eye, EyeOff, Lock, Play, User } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -16,7 +12,6 @@ interface AuthPageProps {
   onAuthSuccess: (user: AuthUser) => Promise<void>;
 }
 
-/** Handles client-side pre-validation and credential submission for login or registration. */
 export function AuthPage({ mode, onAuthSuccess }: AuthPageProps) {
   const navigate = useNavigate();
   const [username, setUsername] = useState('');
@@ -101,7 +96,7 @@ export function AuthPage({ mode, onAuthSuccess }: AuthPageProps) {
         </div>
 
         <div className="flex-1 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center py-6">
-          {/* Left Brand Lockup */}
+          {}
           <div className="text-center lg:text-left flex flex-col items-center lg:items-start">
             <h1 className="select-none leading-[0.95] tracking-tight drop-shadow-[0_8px_24px_rgba(2,20,38,0.55)]">
               <span className="block text-5xl sm:text-6xl font-extrabold text-[#FCE18D]">
@@ -116,7 +111,7 @@ export function AuthPage({ mode, onAuthSuccess }: AuthPageProps) {
             </p>
           </div>
 
-          {/* Right Cream Form Card */}
+          {}
           <div className="w-full max-w-md mx-auto lg:ml-auto rounded-[28px] bg-[#FDFBF2] text-[#0C243B] border-2 border-cyan-200/70 shadow-2xl p-7 sm:p-9">
             <div className="text-center">
               <h2 className="text-3xl font-extrabold tracking-tight text-[#0A2540]">

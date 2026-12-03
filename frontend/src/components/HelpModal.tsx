@@ -1,7 +1,4 @@
-/**
- * @fileoverview Accessible modal displaying Ocean Recall gameplay rules, scoring formula,
- * and the five-region difficulty reference table.
- */
+
 import { X } from 'lucide-react';
 import { useEffect } from 'react';
 import type { LevelConfig } from '../types/game';
@@ -12,7 +9,6 @@ interface HelpModalProps {
   onClose: () => void;
 }
 
-/** Displays rules and region breakdowns; closes via button, backdrop click, or Escape key. */
 export function HelpModal({ open, levels, onClose }: HelpModalProps) {
   useEffect(() => {
     if (!open) return;

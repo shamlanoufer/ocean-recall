@@ -1,11 +1,5 @@
-/**
- * @fileoverview Client-side Event-Driven Finite-State Machine (`useReducer`).
- * Models every valid phase of a Memory Challenge dive and guards transitions
- * against stale timer callbacks, wrong-round dispatches, and duplicate submissions.
- */
 import type { RoundAnswerResponse, RoundStartResponse } from '../types/game';
 
-/** Exhaustive set of mutually exclusive UI states during an active dive. */
 export type ChallengePhase =
   | 'IDLE'
   | 'LOADING_ROUND'
@@ -17,7 +11,6 @@ export type ChallengePhase =
   | 'LEVEL_FAILED'
   | 'ERROR';
 
-/** Immutable snapshot of the current dive attempt and active round. */
 export interface ChallengeState {
   phase: ChallengePhase;
   attemptId: number | null;
@@ -30,7 +23,6 @@ export interface ChallengeState {
   errorCode: string | null;
 }
 
-/** Discriminated union of UI, timer, and API events processed by `challengeReducer`. */
 export type ChallengeAction =
   | { type: 'RESET'; level: number }
   | { type: 'START_LOADING'; attemptId: number | null; level: number }
@@ -41,7 +33,6 @@ export type ChallengeAction =
   | { type: 'DEADLINE_EXPIRED'; roundId: number }
   | { type: 'API_ERROR'; message: string; code?: string };
 
-/** Builds a clean initial state before starting Round 1 of a level. */
 export function createInitialChallengeState(level: number): ChallengeState {
   return {
     phase: 'IDLE',
@@ -56,10 +47,6 @@ export function createInitialChallengeState(level: number): ChallengeState {
   };
 }
 
-/**
- * Finite-state reducer for the Memory Challenge screen (FR-UI-03 & FR-GAME-09).
- * Strictly ignores stale timer events, wrong-round transitions, and duplicate submissions.
- */
 export function challengeReducer(
   state: ChallengeState,
   action: ChallengeAction
@@ -97,6 +84,7 @@ export function challengeReducer(
         errorCode: null,
       };
 
+    // VIDEO T2.6 | Optional: phase and round-ID guards ignore stale events from an old round.
     case 'OBSERVATION_ENDED':
       if (
         state.phase !== 'OBSERVING' ||

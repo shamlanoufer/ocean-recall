@@ -1,9 +1,3 @@
-/**
- * @fileoverview SQLite Data Access Layer (`better-sqlite3`).
- * Enforces strict encapsulation of persistence (Low Coupling / High Cohesion):
- * all schema migrations, transactions, prepared statements, and ranking window queries
- * reside exclusively inside this module behind the `DataStore` interface.
- */
 import fs from 'node:fs';
 import path from 'node:path';
 import Database from 'better-sqlite3';
@@ -140,7 +134,7 @@ export class StoreError extends Error {
   }
 }
 
-/** Abstract persistence contract consumed by `AuthService`, `GameService`, and `routes`. */
+// VIDEO T1.2 | Storage contract: services use these methods without knowing SQL.
 export interface DataStore {
   close(): void;
   createUser(username: string, passwordHash: string, role?: UserRole): UserRecord;
@@ -175,10 +169,7 @@ export interface DataStore {
   };
 }
 
-/**
- * SQLite persistence module.
- * All SQL queries and transactions are strictly encapsulated here (SRS §2.4, §8).
- */
+// VIDEO T1.3 | High cohesion: schema, transactions and SQL live in this module.
 export class SqliteStore implements DataStore {
   private readonly db: Database.Database;
 
@@ -188,7 +179,7 @@ export class SqliteStore implements DataStore {
     }
 
     this.db = new Database(dbPath);
-    // Enable WAL concurrency, referential integrity, and write contention busy timeout.
+
     this.db.pragma('journal_mode = WAL');
     this.db.pragma('foreign_keys = ON');
     this.db.pragma('busy_timeout = 5000');
@@ -197,7 +188,6 @@ export class SqliteStore implements DataStore {
     this.migrate();
   }
 
-  /** Applies versioned schema migrations using SQLite's built-in `PRAGMA user_version`. */
   private migrate(): void {
     const currentVersion = this.db.pragma('user_version', { simple: true }) as number;
     if (currentVersion < 1) {
@@ -334,10 +324,6 @@ export class SqliteStore implements DataStore {
     }
   }
 
-  /**
-   * Atomically closes any lingering `in_progress` attempt for the user before inserting
-   * the new attempt, satisfying `ux_attempts_one_active`.
-   */
   createAttempt(userId: number, level: number): AttemptRecord {
     const now = Date.now();
     const tx = this.db.transaction(() => {
@@ -448,10 +434,6 @@ export class SqliteStore implements DataStore {
     return this.getRound(roundId)!;
   }
 
-  /**
-   * Atomically finalizes an attempt and idempotently awards the region's Memory Gem
-   * (`INSERT OR IGNORE`) on a `'passed'` outcome.
-   */
   finishAttempt(
     attemptId: number,
     status: 'passed' | 'failed',
@@ -494,11 +476,6 @@ export class SqliteStore implements DataStore {
       .all(userId) as PlayerGemRecord[];
   }
 
-  /**
-   * Computes Top-N rankings per level using SQL window functions:
-   * selects each active player's best passed attempt (ties broken by earliest `finished_at`),
-   * then ranks players globally by descending score.
-   */
   getLeaderboard(level: number, limit = 10): LeaderboardEntry[] {
     return this.db
       .prepare(
@@ -604,8 +581,7 @@ export class SqliteStore implements DataStore {
   }
 
   removeBoardEntry(attemptId: number): boolean {
-    // Setting status to 'abandoned' removes the attempt from leaderboard rankings
-    // while preserving the foreign key from player_gems(attempt_id).
+
     const info = this.db
       .prepare(
         `UPDATE attempts

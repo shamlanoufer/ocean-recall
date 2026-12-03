@@ -1,10 +1,10 @@
-/**
- * @fileoverview Centralized configuration, level rules, scoring constants, and environment loader.
- * Single source of truth shared across game logic, routes, and client metadata (/api/levels).
- */
-import 'dotenv/config';
+import { config as loadEnvironment } from 'dotenv';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
-/** Declarative rule definition for one Ocean Recall expedition region/level. */
+const backendRoot = fileURLToPath(new URL('.', import.meta.url));
+loadEnvironment({ path: resolve(backendRoot, '.env'), quiet: true });
+
 export interface LevelConfig {
   level: number;
   title: string;
@@ -15,20 +15,16 @@ export interface LevelConfig {
   description: string;
   rounds: number;
   observeMs: number;
-  /** Strict recall deadline in ms (Levels 3-5), or null for untimed recall (Levels 1-2). */
+
   answerLimitMs: number | null;
-  /** Time window used to scale speed bonus points when a round is answered accurately. */
+
   bonusWindowMs: number;
-  /** Whether the player must recall treasure chests in addition to fish counts. */
+
   asksForChests: boolean;
-  /** Theoretical ceiling: (rounds * 100 * (asksForChests ? 2 : 1)) + (rounds * 50) + 100. */
+
   maxScore: number;
 }
 
-/**
- * Progressive 5-level difficulty table (SRS §3.2):
- * observation windows tighten (10s -> 4s), rounds expand (1 -> 5), and recall deadlines activate at Level 3.
- */
 export const LEVELS: readonly LevelConfig[] = [
   {
     level: 1,
@@ -107,19 +103,16 @@ export const LEVELS: readonly LevelConfig[] = [
   },
 ] as const;
 
-/** Looks up the immutable configuration for a given level number (1..5). */
 export function getLevelConfig(level: number): LevelConfig | undefined {
   return LEVELS.find((item) => item.level === level);
 }
 
-/** Point values awarded for accuracy, speed, and level completion. */
 export const SCORING_CONFIG = {
   pointsPerCorrectAnswer: 100,
   maxSpeedBonus: 50,
   completionBonus: 100,
 } as const;
 
-/** System and privilege identifiers blocked from public player registration. */
 export const RESERVED_USERNAMES = new Set([
   'admin',
   'administrator',
@@ -139,7 +132,6 @@ export const RESERVED_USERNAMES = new Set([
   'superuser',
 ]);
 
-/** Substrings rejected during username validation to keep public leaderboards clean. */
 export const BLOCKED_USERNAME_TERMS = [
   'fuck',
   'shit',
@@ -154,7 +146,6 @@ export const BLOCKED_USERNAME_TERMS = [
   'whore',
 ];
 
-/** Runtime environment configuration for server, persistence, security, and external Fish API. */
 export interface AppConfig {
   port: number;
   databasePath: string;
@@ -170,19 +161,19 @@ export interface AppConfig {
   isProduction: boolean;
 }
 
-/** Loads runtime configuration from environment variables with safe development defaults. */
 export function loadConfig(): AppConfig {
   const bcryptParsed = Number(process.env.BCRYPT_COST ?? 10);
-  // Enforce a minimum bcrypt work factor of 10 in live runtime (tests override explicitly).
+
   const bcryptCost = Number.isFinite(bcryptParsed) && bcryptParsed >= 10 ? bcryptParsed : 10;
 
   return {
     port: Number(process.env.PORT ?? 3001),
-    databasePath: process.env.DATABASE_PATH ?? './data/ocean_recall.db',
+    databasePath: resolve(backendRoot, process.env.DATABASE_PATH ?? './data/ocean_recall.db'),
     jwtSecret: process.env.JWT_SECRET ?? 'ocean-recall-dev-jwt-secret-change-in-prod',
     csrfSecret: process.env.CSRF_SECRET ?? 'ocean-recall-dev-csrf-secret-change-in-prod',
     jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '2h',
     bcryptCost,
+    // VIDEO T3.0 | Fish API URL and timeout config.
     fishApiUrl:
       process.env.FISH_API_URL ??
       'https://marcconrad.com/uob/fish/api.php?out=json&base64=yes',

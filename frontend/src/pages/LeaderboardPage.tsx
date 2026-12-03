@@ -1,8 +1,4 @@
-/**
- * @fileoverview Public Top-10 per-level Leaderboard view.
- * Displays strictly rank, username, and best score (FR-LB-03) and surfaces the signed-in
- * explorer's own rank in a dedicated footer when outside the Top 10.
- */
+
 import { ArrowLeft, Award, Medal, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -16,7 +12,6 @@ interface LeaderboardPageProps {
   levels: LevelConfig[];
 }
 
-/** Fetches and renders per-region rankings with level tab switching. */
 export function LeaderboardPage({ user, levels }: LeaderboardPageProps) {
   const navigate = useNavigate();
   const [selectedLevel, setSelectedLevel] = useState(1);
@@ -77,7 +72,7 @@ export function LeaderboardPage({ user, levels }: LeaderboardPageProps) {
           </p>
         </div>
 
-        {/* 5 Level Tabs */}
+        {}
         <div
           className="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-[#052942]/85 border border-cyan-300/20"
           role="tablist"
@@ -107,7 +102,7 @@ export function LeaderboardPage({ user, levels }: LeaderboardPageProps) {
           })}
         </div>
 
-        {/* Leaderboard Card */}
+        {}
         <section className="rounded-[28px] bg-[#FDFBF2] text-[#0C243B] border border-cyan-200/70 shadow-2xl overflow-hidden">
           <div className="px-6 py-4 bg-slate-100/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -177,7 +172,7 @@ export function LeaderboardPage({ user, levels }: LeaderboardPageProps) {
             </div>
           )}
 
-          {/* Logged-in player's own rank if outside Top 10 (FR-LB-04) */}
+          {}
           {data?.currentUserEntry && !userInTop10 && (
             <div className="px-6 py-4 bg-cyan-50 border-t border-cyan-200 flex items-center justify-between text-sm">
               <span className="font-semibold text-[#073B5C]">

@@ -1,8 +1,4 @@
-/**
- * @fileoverview Translucent floating navigation bar shared across all screens.
- * Surfaces quick access to Help, Leaderboards, Explorer Log, Audio Mute toggle,
- * role-gated Admin Dashboard, and explorer session controls.
- */
+
 import { BookOpen, HelpCircle, LogOut, Shield, Trophy, Volume2, VolumeX } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { oceanAudio } from '../audio/oceanAudio';
@@ -16,7 +12,6 @@ interface TopBarProps {
   onLogout: () => Promise<void>;
 }
 
-/** Persistent header adapting navigation controls to the current authentication role and route. */
 export function TopBar({ user, muted, onToggleMute, onOpenHelp, onLogout }: TopBarProps) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -34,7 +29,7 @@ export function TopBar({ user, muted, onToggleMute, onOpenHelp, onLogout }: TopB
   return (
     <header className="relative z-20 w-full">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 pt-4 pb-3 flex items-center justify-between gap-4 border-b border-white/20">
-        {/* Brand Lockup matching Ocean Recall mockups */}
+        {}
         <Link
           to={user ? '/expedition' : '/'}
           onClick={() => oceanAudio.playClick()}
@@ -66,7 +61,7 @@ export function TopBar({ user, muted, onToggleMute, onOpenHelp, onLogout }: TopB
           <span className="text-base font-extrabold tracking-tight lowercase">oceanrecall</span>
         </Link>
 
-        {/* Right Circular Controls & Session Actions */}
+        {}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <button
             type="button"

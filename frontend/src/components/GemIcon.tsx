@@ -1,7 +1,4 @@
-/**
- * @fileoverview Faceted SVG Memory Gem emblem rendered across the Expedition Map,
- * Level Intro, and Victory screens. Uses level-specific palettes from `GEM_THEMES`.
- */
+
 import { GEM_THEMES } from '../constants/assets';
 
 interface GemIconProps {
@@ -11,7 +8,6 @@ interface GemIconProps {
   className?: string;
 }
 
-/** Renders an illuminated or locked Memory Gem SVG icon for levels 1 through 5. */
 export function GemIcon({ level, collected = true, size = 44, className = '' }: GemIconProps) {
   const theme = GEM_THEMES[level] ?? GEM_THEMES[1];
   const gradId = `gem-grad-${level}-${collected ? 'on' : 'off'}`;

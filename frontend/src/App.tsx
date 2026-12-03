@@ -1,8 +1,3 @@
-/**
- * @fileoverview Root React application shell and route guard orchestrator.
- * Hydrates CSRF tokens, level rules, and the active Virtual Identity session on startup,
- * syncs route-level Web Audio soundscapes, and protects player/admin routes.
- */
 import { useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { api, ensureCsrfToken } from './api/client';
@@ -21,10 +16,6 @@ import { MemoryChallengePage } from './pages/MemoryChallengePage';
 import { TitlePage } from './pages/TitlePage';
 import type { AuthUser, LevelConfig, ProgressSnapshot } from './types/game';
 
-/**
- * Listens to React Router navigation changes and triggers Web Audio cross-fades
- * between title, expedition map, and level briefing soundscapes.
- */
 function RouteSoundscapeSync() {
   const { pathname } = useLocation();
 
@@ -40,7 +31,6 @@ function RouteSoundscapeSync() {
       return;
     }
 
-    // /play/:levelId and /finale manage their own fine-grained state transitions
     if (pathname.startsWith('/play/') || pathname === '/finale') {
       return;
     }
@@ -51,7 +41,6 @@ function RouteSoundscapeSync() {
   return null;
 }
 
-/** Top-level Ocean Recall SPA component managing session state, progress, and navigation. */
 export default function App() {
   const [booting, setBooting] = useState(true);
   const [user, setUser] = useState<AuthUser | null>(null);
@@ -70,6 +59,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+
     let cancelled = false;
     async function bootstrap() {
       try {
@@ -107,7 +97,7 @@ export default function App() {
     try {
       await api.logout();
     } catch {
-      // Clear client session state even if request fails.
+
     }
     setUser(null);
     setProgress(null);

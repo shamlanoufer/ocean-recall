@@ -1,8 +1,5 @@
+
 /**
- * @fileoverview Frontend automated tests covering the Narrative & Dialogue system,
- * DialogueBox Web Speech API behavior (auto-read, cancel-on-next/back/skip/unmount,
- * speaker toggle), asset verification, and Title / LevelIntro / Finale screen flows.
- *
  * @vitest-environment jsdom
  */
 import fs from 'node:fs';
@@ -10,12 +7,12 @@ import path from 'node:path';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DialogueBox, type DialogueLine } from '../frontend/src/components/DialogueBox';
-import dialogueData from '../frontend/src/data/dialogue.json';
-import { FinalePage } from '../frontend/src/pages/FinalePage';
-import { LevelIntroPage } from '../frontend/src/pages/LevelIntroPage';
-import { TitlePage } from '../frontend/src/pages/TitlePage';
-import type { LevelConfig, ProgressSnapshot } from '../frontend/src/types/game';
+import { DialogueBox, type DialogueLine } from '../src/components/DialogueBox';
+import dialogueData from '../src/data/dialogue.json';
+import { FinalePage } from '../src/pages/FinalePage';
+import { LevelIntroPage } from '../src/pages/LevelIntroPage';
+import { TitlePage } from '../src/pages/TitlePage';
+import type { LevelConfig, ProgressSnapshot } from '../src/types/game';
 
 const SAMPLE_LEVELS: LevelConfig[] = [
   {
@@ -112,7 +109,7 @@ describe('Narrative Data & Asset Integrity', () => {
     for (const line of allLines) {
       expect(line.text.trim().length).toBeGreaterThan(0);
       expect(line.avatar.startsWith('/assets/')).toBe(true);
-      const diskPath = path.resolve(process.cwd(), 'frontend/public', line.avatar.replace(/^\//, ''));
+      const diskPath = path.resolve(process.cwd(), 'public', line.avatar.replace(/^\//, ''));
       expect(fs.existsSync(diskPath)).toBe(true);
 
       if (line.speaker === 'NARRATOR') {
@@ -152,17 +149,14 @@ describe('DialogueBox Component & Web Speech API', () => {
       />
     );
 
-    // Line 1 is spoken automatically on mount
     expect(screen.getByText('First line.')).toBeTruthy();
     expect(screen.getByText('Ocean Chronicle')).toBeTruthy();
     expect(screen.getByText('1 / 2')).toBeTruthy();
     expect(spoken).toEqual(['First line.']);
 
-    // Back is disabled on the first line
     const backBtn = screen.getByRole('button', { name: /back/i }) as HTMLButtonElement;
     expect(backBtn.disabled).toBe(true);
 
-    // Clicking Next cancels speech and speaks line 2 after 50ms defer
     fireEvent.click(screen.getByRole('button', { name: /next/i }));
     expect(synthMock.cancel).toHaveBeenCalled();
     vi.advanceTimersByTime(60);
@@ -172,22 +166,18 @@ describe('DialogueBox Component & Web Speech API', () => {
     expect(screen.getByText('2 / 2')).toBeTruthy();
     expect(spoken).toEqual(['First line.', 'Second line.']);
 
-    // Clicking speaker while speaking cancels speech
     const stopBtn = screen.getByRole('button', { name: /stop voice narration/i });
     fireEvent.click(stopBtn);
     expect(synthMock.cancel).toHaveBeenCalled();
 
-    // Clicking speaker again starts speaking current line synchronously
     const readBtn = screen.getByRole('button', { name: /read line aloud/i });
     fireEvent.click(readBtn);
     expect(spoken).toEqual(['First line.', 'Second line.', 'Second line.']);
 
-    // Clicking Back returns to line 1
     fireEvent.click(screen.getByRole('button', { name: /back/i }));
     vi.advanceTimersByTime(60);
     expect(screen.getByText('First line.')).toBeTruthy();
 
-    // Advance to line 2 and Finish
     fireEvent.click(screen.getByRole('button', { name: /next/i }));
     vi.advanceTimersByTime(60);
     fireEvent.click(screen.getByRole('button', { name: /finish/i }));
@@ -301,7 +291,6 @@ describe('Screen Dialogue Integrations', () => {
 
     expect(screen.getByText(dialogueData.finale[0].text)).toBeTruthy();
 
-    // Restore the ocean works directly even while docked finale dialogue is visible
     fireEvent.click(screen.getByRole('button', { name: /restore the ocean/i }));
     await waitFor(() => {
       expect(screen.getByText('The ocean remembers.')).toBeTruthy();

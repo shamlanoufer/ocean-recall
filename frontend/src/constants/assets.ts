@@ -1,13 +1,10 @@
-/**
- * @fileoverview Static artwork paths and color palettes for Ocean Recall regions and Memory Gems.
- */
+
 import level2SeagrassMeadow from '../assets/images/level_2_seagrass_meadow_1794554428686.jpg';
 
 export const MAIN_BACKGROUND_IMAGE = '/assets/ocean/Main_Background_image_2db3436e.png';
 export const SANCTUARY_BACKGROUND_IMAGE =
   '/assets/ocean/Sunken_Temple_Beneath_Turquoise_Light_ed461fe0.png';
 
-/** Maps level numbers (1..5) to their corresponding underwater region backdrop artwork. */
 export const LEVEL_ARTWORK: Record<number, string> = {
   1: '/assets/ocean/level-1-coastal-shallows_a1316238.png',
   2: level2SeagrassMeadow,
@@ -16,7 +13,6 @@ export const LEVEL_ARTWORK: Record<number, string> = {
   5: '/assets/ocean/level-5-lost-sanctuary_4272de5e.jpg',
 };
 
-/** Visual color tokens for rendering faceted SVG Memory Gems. */
 export interface GemTheme {
   primary: string;
   highlight: string;
@@ -25,7 +21,6 @@ export interface GemTheme {
   badgeText: string;
 }
 
-/** Distinct gem color theme per region (Gold, Emerald, Coral, Sapphire, Amethyst). */
 export const GEM_THEMES: Record<number, GemTheme> = {
   1: {
     primary: '#F6C453',
